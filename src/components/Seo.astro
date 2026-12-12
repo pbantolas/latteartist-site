@@ -15,21 +15,33 @@ interface Props {
     structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
+const DEFAULT_OG_IMAGE =
+    "https://latteartist.coffeeatpetros.com/assets/og-home.jpg";
+const DEFAULT_OG_IMAGE_ALT =
+    "LatteArtist app on iPhone showing a tulip pour from last year next to one from 5 days ago, with a pours-over-time chart. Headline: Track every latte art pour.";
+
 const {
     title = "LatteArtist: A Latte Art Practice Journal for iPhone",
     description = "Photograph each pour, log the details, and compare your latte art practice over time with LatteArtist for iPhone.",
     ogTitle = title,
     ogDescription = description,
-    ogImage = "https://latteartist.coffeeatpetros.com/assets/card-image.jpg",
+    ogImage = DEFAULT_OG_IMAGE,
     ogUrl,
     twitterTitle = ogTitle,
     twitterDescription = ogDescription,
-    twitterImage = "https://latteartist.coffeeatpetros.com/assets/card-image.webp",
+    twitterImage = "https://latteartist.coffeeatpetros.com/assets/og-home.jpg",
     type = "website",
-    imageAlt = "LatteArtist latte art practice journal",
+    imageAlt,
     canonical,
     structuredData,
 } = Astro.props;
+
+const usesDefaultImage = ogImage === DEFAULT_OG_IMAGE;
+const resolvedImageAlt =
+    imageAlt ??
+    (usesDefaultImage
+        ? DEFAULT_OG_IMAGE_ALT
+        : "LatteArtist latte art practice journal");
 
 const siteURL = Astro.site ?? new URL("https://latteartist.coffeeatpetros.com");
 const canonicalURL = new URL(canonical ?? ogUrl ?? Astro.url.pathname, siteURL);
@@ -59,7 +71,15 @@ const schemas = structuredData
 <meta property="og:title" content={ogTitle} />
 <meta property="og:description" content={ogDescription} />
 <meta property="og:image" content={ogImage} />
-<meta property="og:image:alt" content={imageAlt} />
+{
+    usesDefaultImage && (
+        <>
+            <meta property="og:image:width" content="1200" />
+            <meta property="og:image:height" content="630" />
+        </>
+    )
+}
+<meta property="og:image:alt" content={resolvedImageAlt} />
 <meta property="og:url" content={canonicalURL} />
 <meta property="og:type" content={type} />
 <meta property="og:site_name" content="LatteArtist" />
@@ -70,7 +90,7 @@ const schemas = structuredData
 <meta name="twitter:title" content={twitterTitle} />
 <meta name="twitter:description" content={twitterDescription} />
 <meta name="twitter:image" content={twitterImage} />
-<meta name="twitter:image:alt" content={imageAlt} />
+<meta name="twitter:image:alt" content={resolvedImageAlt} />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
