@@ -1,6 +1,7 @@
 ---
-title: "Steaming Milk on Entry-Level Machines: Bambino, Dedica, Gaggia"
-description: "Weak steam is not a dead end. Learn how single-hole tips, smaller pitchers, and longer stretches get pourable microfoam from entry-level espresso machines."
+title: "Can a Small Espresso Machine Steam Milk Well?"
+description: "Yes, a small espresso machine like the Breville Bambino, Dedica or Gaggia Classic can steam milk for latte art. Use a small pitcher and a gentle stretch."
+quickAnswer: "Yes. Entry-level machines like the Breville Bambino, DeLonghi Dedica and Gaggia Classic can steam milk for latte art; they just do it more slowly. Use a 350 ml pitcher with 120 to 150 ml of cold milk, keep the tip just below the surface, and stop stretching when the milk has expanded by roughly a third. Then sink the tip slightly and spend the rest of the steam time rolling. On a Bambino Plus, use manual control rather than the auto-froth modes."
 eyebrow: "Milk texture"
 pubDate: 2026-08-06
 readTime: "6 min read"
