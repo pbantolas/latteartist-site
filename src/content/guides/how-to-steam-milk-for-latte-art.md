@@ -1,6 +1,7 @@
 ---
-title: "How to Steam Milk for Latte Art: Stretch, Roll, Pour"
-description: "Learn how to stretch the milk, get a vortex going, and finish with glossy microfoam that pours instead of dumping out as a blob."
+title: "How to Steam Milk for Latte Art at Home"
+description: "How to steam milk for latte art at home: stretch briefly with the tip near the surface, roll the milk into a vortex, and stop while it is still glossy."
+quickAnswer: "Start with cold milk in a clean pitcher and purge the wand. Hold the tip near the surface for a short stretch with a soft paper-tearing sound, then bury it slightly so the milk spins in a vortex and folds the foam in. Stop before the milk loses its sheen, swirl until it looks glossy, and pour straight away."
 eyebrow: "Milk texture"
 pubDate: 2026-08-06
 readTime: "7 min read"

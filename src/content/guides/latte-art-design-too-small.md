@@ -1,6 +1,7 @@
 ---
-title: "Why Is My Latte Art So Small? It's Almost Always the Base"
-description: "Tiny hearts and cramped designs come from pouring too much base before the pattern starts. Here's a visual experiment to find your timing."
+title: "Why Is My Latte Art So Small or Not Spreading?"
+description: "Latte art small or not spreading? The cup is usually too full when the design starts. Drop low at about half full, push with more flow, and check the milk."
+quickAnswer: "Your latte art is small because the cup is nearly full when the design starts, so the pattern has no room left to spread. Drop the spout close and start the push when the cup is roughly half full, not three-quarters. If the design still does not spread, push with a more decisive flow and check the milk: dry, over-stretched foam sits where it lands instead of spreading."
 eyebrow: "Troubleshooting"
 pubDate: 2026-08-13
 readTime: "5 min read"

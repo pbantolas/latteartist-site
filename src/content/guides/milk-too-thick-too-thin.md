@@ -1,6 +1,7 @@
 ---
-title: "Milk Too Thick or Too Thin? Fix Your Aeration Time"
-description: "Read the signs of over- and under-aerated milk, and learn how stretching time changes with drink size so the foam pours instead of dumping or vanishing."
+title: "Steamed Milk Too Thick or Too Thin? The Fix"
+description: "Steamed milk too thick or too thin? Read it in the pitcher, then match how long you stretch (aerate) the milk to the drink size so the foam pours."
+quickAnswer: "Steamed milk that is too thick was stretched for too long; milk that is too thin got too little air. Stretch (aerate) only for seconds: a second or two for a flat white, a few seconds for a cappuccino-sized drink, and longer for a large latte, but still seconds rather than tens of seconds. If loud slurping goes on for more than a few seconds, you are past it. The milk is right when it looks glossy, moves like wet paint and has no dry foam cap."
 eyebrow: "Milk texture"
 pubDate: 2026-08-06
 readTime: "5 min read"

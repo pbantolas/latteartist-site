@@ -1,6 +1,7 @@
 ---
-title: "Does Cup Shape Matter for Latte Art? Yes — Here's What Changes"
-description: "Compare the same pour in rounded cups, straight-sided mugs, and wide bowls: surface area, wall angle, and where the design sits."
+title: "Cup Shape for Latte Art: Wide Cup or Tall Mug?"
+description: "Does cup shape matter for latte art? At home, a wide, rounded ceramic cup is easiest and a tall, narrow mug is hardest. See what each shape changes."
+quickAnswer: "For latte art at home, a wide ceramic cup is better. A wide, round-bottomed cup of around 180 to 240 ml gives the design room to spread and mixes the base evenly. A tall, narrow mug or glass fills vertically, so the surface rises fast and the design stays small, and glass gives you no handle feedback. Learn in the wide cup, then switch shapes once your pours are consistent."
 eyebrow: "Equipment"
 pubDate: 2026-08-13
 readTime: "5 min read"
