@@ -1,7 +1,7 @@
 {
   "name": "LatteArtist",
   "short_name": "LatteArtist",
-  "description": "A latte art practice journal for iPhone.",
+  "description": "A latte art practice journal for iPhone and Android.",
   "icons": [
     {
       "src": "/web-app-manifest-192x192.png",

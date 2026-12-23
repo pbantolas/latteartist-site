@@ -1,0 +1,27 @@
+---
+import { googlePlayUrl } from "../lib/google-play";
+
+interface Props {
+    placement: string;
+    ctaVariant: string;
+    class?: string;
+}
+
+const {
+    placement,
+    ctaVariant,
+    class: className,
+} = Astro.props;
+---
+
+<a
+    href={googlePlayUrl}
+    target="_blank"
+    rel="noopener noreferrer"
+    data-google-play-link
+    data-umami-placement={placement}
+    data-umami-cta-variant={ctaVariant}
+    class={className}
+>
+    <slot />
+</a>
