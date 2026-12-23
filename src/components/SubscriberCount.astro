@@ -1,117 +1,68 @@
----
-// Astro component frontmatter (empty in this case)
----
-
-<p id="subscriber-text-container" class="text-md text-secondary mb-4">
+<p class="text-md text-secondary mb-4">
     Join <span
-        class="inline-flex items-center bg-brand-accent/10 dark:bg-brand-accent/20 rounded relative overflow-hidden"
-    >
-        <span
-            id="subscriber-count"
-            class="font-bold animate-text-shine tabular-nums min-w-[4ch] text-right"
-        ></span>
-    </span> home baristas already getting feature updates and practical latte art guides.
+        id="subscriber-count"
+        class="font-bold text-accent"
+        hidden
+    ></span> home baristas already getting feature updates and practical latte art guides.
 </p>
 
 <script>
-    const SUBSCRIBER_CACHE_KEY = "subscriberCountCache";
+    // The old key can still hold an inflated or random number.
+    const OLD_CACHE_KEY = "subscriberCountCache";
+    const CACHE_KEY = "subscriberCountExact";
     const CACHE_DURATION_MS = 3600000; // 1 hour
-    const ANIMATION_DURATION_MS = 1500;
 
-    function animateCount(targetCount: number, countSpanElement: HTMLElement) {
-        const startCount =
-            parseInt(countSpanElement.dataset.lastCount || "0") || 0;
-        const startTime = performance.now();
-
-        function updateCount(currentTime: number) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / ANIMATION_DURATION_MS, 1);
-            let currentValue;
-            if (progress < 1) {
-                currentValue = Math.floor(
-                    startCount +
-                        (targetCount - startCount) *
-                            (progress < 0.5
-                                ? 4 * progress * progress * progress
-                                : 1 - Math.pow(-2 * progress + 2, 3) / 2)
-                );
-            } else {
-                currentValue = targetCount; // Ensure it ends exactly on targetCount
-            }
-            countSpanElement.textContent = `${currentValue}+`;
-            countSpanElement.dataset.lastCount = currentValue.toString();
-
-            if (progress < 1) {
-                requestAnimationFrame(updateCount);
-            }
+    function readCache(): number | null {
+        try {
+            localStorage.removeItem(OLD_CACHE_KEY);
+            const { count, timestamp } = JSON.parse(
+                localStorage.getItem(CACHE_KEY) ?? "{}"
+            );
+            return Date.now() - timestamp < CACHE_DURATION_MS ? count : null;
+        } catch {
+            return null;
         }
-
-        requestAnimationFrame(updateCount);
     }
 
-    async function loadCount() {
-        const countSpan = document.getElementById("subscriber-count");
-        if (!countSpan) return;
-
-        // Check cache first
-        const cachedData = localStorage.getItem(SUBSCRIBER_CACHE_KEY);
-        if (cachedData) {
-            try {
-                const { count, timestamp } = JSON.parse(cachedData);
-                if (Date.now() - timestamp < CACHE_DURATION_MS) {
-                    countSpan.textContent = `... other`;
-                    animateCount(count, countSpan as HTMLElement);
-                    return;
-                }
-            } catch (e) {
-                console.error("Error parsing cached data:", e);
-            }
+    function writeCache(count: number) {
+        try {
+            localStorage.setItem(
+                CACHE_KEY,
+                JSON.stringify({ count, timestamp: Date.now() })
+            );
+        } catch {
+            // Storage is blocked or full. The number still shows.
         }
+    }
 
+    async function fetchCount(): Promise<number | null> {
         try {
             const res = await fetch("/.netlify/functions/get-subscriber-count");
             if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
             const { subscriberCount } = await res.json();
-
-            // Store in cache
-            localStorage.setItem(
-                SUBSCRIBER_CACHE_KEY,
-                JSON.stringify({
-                    count: subscriberCount,
-                    timestamp: Date.now(),
-                })
-            );
-
-            countSpan.textContent = `...+`;
-            animateCount(subscriberCount, countSpan as HTMLElement);
-
-            const container = document.getElementById(
-                "subscriber-text-container"
-            );
-            if (container) container.classList.remove("hidden");
+            if (!Number.isInteger(subscriberCount)) {
+                throw new Error("No subscriber count in the response");
+            }
+            writeCache(subscriberCount);
+            return subscriberCount;
         } catch (e) {
             console.error("Error loading subscriber count:", e);
-
-            // Generate random number between 50-150 for local development
-            const randomCount = Math.floor(Math.random() * (150 - 50 + 1)) + 50;
-
-            // Store random count in cache
-            localStorage.setItem(
-                SUBSCRIBER_CACHE_KEY,
-                JSON.stringify({
-                    count: randomCount,
-                    timestamp: Date.now(),
-                })
-            );
-
-            countSpan.textContent = `...+`;
-            animateCount(randomCount, countSpan as HTMLElement);
-
-            const container = document.getElementById(
-                "subscriber-text-container"
-            );
-            if (container) container.classList.remove("hidden");
+            return null;
         }
     }
-    loadCount();
+
+    // Without a number the sentence stays as it is in the HTML.
+    async function showCount() {
+        const countSpan = document.getElementById("subscriber-count");
+        if (!countSpan) return;
+
+        const count = readCache() ?? (await fetchCount());
+        if (!count) return;
+
+        countSpan.textContent = count.toString();
+        countSpan.hidden = false;
+    }
+
+    // Also runs after a client-side navigation, such as from / to /android/.
+    document.addEventListener("astro:page-load", showCount);
 </script>

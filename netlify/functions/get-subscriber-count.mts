@@ -39,13 +39,13 @@ export default async (req: Request, context: Context) => {
         }
 
         const data = await response.json();
-        const subscriberCount: number =
-            (data as EmailOctopusListResponse)?.counts?.[0]?.subscribed ?? 0;
+        const subscriberCount = (data as EmailOctopusListResponse)?.counts?.[0]
+            ?.subscribed;
+        if (typeof subscriberCount !== "number") {
+            throw new Error("No subscriber count in the EmailOctopus response");
+        }
 
-        const boostedSubscriberCount = boostSubscribers(subscriberCount);
-        return new Response(
-            JSON.stringify({ subscriberCount: boostedSubscriberCount })
-        );
+        return new Response(JSON.stringify({ subscriberCount }));
     } catch (e) {
         console.error("Error fetching subscriber count:", e);
         let errorMessage = "An unknown error occurred";
@@ -59,24 +59,3 @@ export default async (req: Request, context: Context) => {
         });
     }
 };
-
-function boostSubscribers(subscriberCount: number) {
-    const today = new Date();
-    const lastPushDate = new Date("2025-05-19");
-    const daysSincePush = Math.floor(
-        (today.getTime() - lastPushDate.getTime()) / (1000 * 60 * 60 * 24)
-    );
-
-    const maxInflation = 15; // never inflate more than this
-    const earlyBoost = Math.max(0, 7 - daysSincePush); // higher early on
-    const dailyDrift = Math.floor(Math.random() * 2); // 0 or 1
-    const wave = Math.round(Math.sin(daysSincePush / 3) * 2); // slight natural variation
-
-    const inflation = Math.min(maxInflation, earlyBoost + dailyDrift + wave);
-    const inflatedCount = subscriberCount + inflation;
-
-    // Round up to nearest 5
-    const rounded = Math.ceil(inflatedCount / 5) * 5;
-
-    return rounded;
-}
