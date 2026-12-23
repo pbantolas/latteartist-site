@@ -24,9 +24,9 @@ The information collected includes:
 
 Your photos and the text of your notes are never sent to TelemetryDeck.
 
-The app asks for access to the camera, to photograph your pours, and to notifications, for reminders; on iPhone, it also asks for access to your photos, so that you can add and save them.
-
 There is currently no in-app setting to opt out of this telemetry. If you would prefer not to share this data, you can uninstall the app.
+
+The app asks for access to the camera, to photograph your pours, and to notifications, for reminders; on iPhone, it also asks for access to your photos, so that you can add and save them.
 
 **Where are my photos, notes and pours kept?**
 
