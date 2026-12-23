@@ -17,12 +17,14 @@ The information collected includes:
 - **A user identifier.** On iPhone, it is made from the ID that Apple gives to a developer's apps on your device (the identifier for vendor). On Android, it is made from a random ID that the app creates when you first use it. The app hashes the ID on your device and sends only the result. It does not say who you are, but it links the events from your device to each other.
 - **Your device, its settings and the app version**, such as the model, system version, screen size, language, region, time zone, and accessibility settings such as text size.
 - **How often you use the app**, such as the date of first use, the number of sessions and how long they last.
-- **What you do in the app**, such as when a pour is started, cancelled, or saved, when a Pour Card is made, and when the tip card is seen or tapped.
+- **What you do in the app:** when you start and finish the introduction, when a pour is started, cancelled, or saved, when a Pour Card is made or a progress video is exported, when the tip card is seen or tapped, when the app requests a rating prompt, when it asks to send notifications and whether you allow them, and when reminders are scheduled or tapped.
 - **Some details of a saved pour:** your rating, your practice streak, how many patterns you practise, whether the photo came from the camera or the gallery, and whether you added notes, milk or cup details.
 - **Your practice choices:** the pattern you focus on, your usual coffee time, how often you practise, and whether reminders are on.
 - **Pattern names.** On iPhone, this includes names you typed yourself. On Android, only the names of the built-in patterns are sent.
 
 Your photos and the text of your notes are never sent to TelemetryDeck.
+
+The app asks for access to the camera, to photograph your pours, and to notifications, for reminders; on iPhone, it also asks for access to your photos, so that you can add and save them.
 
 There is currently no in-app setting to opt out of this telemetry. If you would prefer not to share this data, you can uninstall the app.
 
@@ -31,6 +33,8 @@ There is currently no in-app setting to opt out of this telemetry. If you would 
 They are stored on your device. The Service Provider cannot see your photos or notes. The only details of a pour that are sent are the ones listed above.
 
 On iPhone, they are part of your iCloud backup if you have iCloud Backup turned on. On Android, the app keeps them out of cloud backup. If you move directly from one Android phone to another, on Android 12 or later, they can be copied to the new phone, together with the random ID described above.
+
+If you turn on "Save Photos to Camera Roll" (iPhone) or "Save photos to gallery" (Android), which is off by default, photos you take in the app are also saved to your phone's photo gallery, and a service such as iCloud Photos or Google Photos may upload them from there.
 
 If you export a backup or share a pour, the file goes where you choose to send it.
 
