@@ -56,11 +56,21 @@ You can stop all collection of information by the Application easily by uninstal
 
 **What does the website collect?**
 
-The sign-up form collects your email address and whether you asked to hear about the Android app. The address is used to send you latte art guides and news about LatteArtist, including the Android app if you asked for that. The list is kept with EmailOctopus, an email service. You can leave the list with the unsubscribe link in the emails.
+The website is delivered through Netlify and Cloudflare, so both can handle your IP address on every page.
+
+The sign-up form collects your email address and whether you asked to hear about the Android app. The address is used to send you latte art guides and news about LatteArtist, including the Android app if you asked for that. The list is kept with EmailOctopus, an email service. You can stop the emails with the unsubscribe link in them.
 
 When you open a page with the form, your browser loads the form from EmailOctopus and a spam check, reCAPTCHA, from Google. Both can receive your IP address, even if you do not sign up. reCAPTCHA stores small items in your browser. Google says that it also sets a cookie, called _GRECAPTCHA, when the check runs.
 
-The website counts visits with Umami, which runs on the Service Provider's own server. It records the pages you view, the page you came from, your browser, device type, screen size, language and approximate location, and some actions: when a store link is seen or opened, when a sign-up is finished, and when you get halfway through a guide. Umami does not use cookies. Umami says that it uses your IP address to count visitors and to work out the approximate location, but does not store the address in the statistics. Your browser reaches the server through Cloudflare, which therefore also handles your IP address.
+The website counts visits with Umami, which runs on the Service Provider's own server. It records the pages you view, the page you came from, your browser, device type, screen size, language and approximate location, and some actions: when a store link is seen or opened, when a sign-up is finished, and when you get halfway through a guide. Umami does not use cookies. Umami says that it uses your IP address to count visitors and to work out the approximate location, but does not store the address in the statistics. This server is also reached through Cloudflare.
+
+**How long is data kept?**
+
+There is no fixed limit on how long usage data from the app is kept. TelemetryDeck does not delete it automatically and, as explained above, cannot delete the data of a single app user.
+
+If you sign up for emails, your address is kept while the list is in use. Unsubscribing stops the emails, but does not by itself delete your address. To have it deleted, email petros@bantolas.dev.
+
+There is also no fixed limit on how long the website's visit statistics are kept.
 
 **Children**
 
