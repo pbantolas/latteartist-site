@@ -18,7 +18,7 @@ The information collected includes:
 - **Your device, its settings and the app version**, such as the model, system version, screen size, language, region, time zone, and accessibility settings such as text size.
 - **How often you use the app**, such as the date of first use, the number of sessions and how long they last.
 - **What you do in the app:** when you start and finish the introduction, when a pour is started, cancelled, or saved, when a Pour Card is made or a progress video is exported, when the tip card is seen or tapped, when the app requests a rating prompt, when it asks to send notifications and whether you allow them, and when reminders are scheduled or tapped.
-- **Some details of a saved pour:** your rating, your practice streak, how many patterns you practise, whether the photo came from the camera or the gallery, and whether you added notes, milk or cup details.
+- **Some details of a pour:** when you start one, whether the photo came from the camera or the gallery. If you cancel it, which part of the details form was open. When you save it, the same photo source, your rating, your practice streak, how many patterns you practise, whether the pour used the pattern you focus on, and whether you added notes, milk or cup details.
 - **Your practice choices:** the pattern you focus on, your usual coffee time, how often you practise, and whether reminders are on.
 - **Pattern names.** On iPhone, this includes names you typed yourself. On Android, only the names of the built-in patterns are sent.
 
@@ -58,19 +58,19 @@ You can stop all collection of information by the Application easily by uninstal
 
 The sign-up form collects your email address and whether you asked to hear about the Android app. The address is used to send you latte art guides and news about LatteArtist, including the Android app if you asked for that. The list is kept with EmailOctopus, an email service. You can leave the list with the unsubscribe link in the emails.
 
-The form uses reCAPTCHA, a spam check by Google. It loads when you open a page with the form, and it stores small items in your browser. Google says that it also sets a cookie, called _GRECAPTCHA, when the check runs.
+When you open a page with the form, your browser loads the form from EmailOctopus and a spam check, reCAPTCHA, from Google. Both can receive your IP address, even if you do not sign up. reCAPTCHA stores small items in your browser. Google says that it also sets a cookie, called _GRECAPTCHA, when the check runs.
 
-The website counts visits with Umami, which runs on the Service Provider's own server. It records the pages you view, the page you came from, your browser, device type, screen size, language and approximate location, and some actions, such as opening a store link. Umami does not use cookies. Umami says that it uses your IP address to count visitors and to work out the approximate location, but does not store the address in the statistics.
+The website counts visits with Umami, which runs on the Service Provider's own server. It records the pages you view, the page you came from, your browser, device type, screen size, language and approximate location, and some actions: when a store link is seen or opened, when a sign-up is finished, and when you get halfway through a guide. Umami does not use cookies. Umami says that it uses your IP address to count visitors and to work out the approximate location, but does not store the address in the statistics. Your browser reaches the server through Cloudflare, which therefore also handles your IP address.
 
 **Children**
 
-The Application is not used to knowingly solicit data from or market to children under the age of 13.
+The Application and the website are not used to knowingly solicit data from or market to children under the age of 13.
 
-The Service Provider does not knowingly collect personally identifiable information from children. The Service Provider encourages all children to never submit any personally identifiable information through the Application and/or Services. The Service Provider encourages parents and legal guardians to monitor their children's Internet usage and to help enforce this Policy by instructing their children never to provide personally identifiable information through the Application and/or Services without their permission. If you have reason to believe that a child has provided personally identifiable information to the Service Provider through the Application and/or Services, please contact the Service Provider (petros@bantolas.dev) so that they will be able to take the necessary actions. You must also be at least 16 years of age to consent to the processing of your personally identifiable information in your country (in some countries we may allow your parent or guardian to do so on your behalf).
+The Service Provider does not knowingly collect personally identifiable information from children. The Service Provider encourages all children to never submit any personally identifiable information through the Application or the website. The Service Provider encourages parents and legal guardians to monitor their children's Internet usage and to help enforce this Policy by instructing their children never to provide personally identifiable information through the Application or the website without their permission. If you have reason to believe that a child has provided personally identifiable information to the Service Provider through the Application or the website, please contact the Service Provider (petros@bantolas.dev) so that they will be able to take the necessary actions. You must also be at least 16 years of age to consent to the processing of your personally identifiable information in your country (in some countries we may allow your parent or guardian to do so on your behalf).
 
 **Security**
 
-The Service Provider takes reasonable steps to safeguard the limited usage data described above, and the Application sends it over an encrypted connection. However, no method of electronic transmission or storage is completely secure, and absolute security cannot be guaranteed.
+The Service Provider takes reasonable steps to safeguard the information described above, and the Application and the website send it over an encrypted connection. However, no method of electronic transmission or storage is completely secure, and absolute security cannot be guaranteed.
 
 **Changes**
 
