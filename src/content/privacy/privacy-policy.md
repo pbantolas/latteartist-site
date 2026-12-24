@@ -4,7 +4,7 @@ title: "Privacy Policy"
 
 **Privacy Policy**
 
-This privacy policy applies to the LatteArtist Journal app (hereby referred to as the "Application") for iPhone and Android, including test versions, created by Petros Bantolas (hereby referred to as the "Service Provider"). The Application is provided "AS IS".
+This privacy policy applies to the LatteArtist Journal app (hereby referred to as the "Application") for iPhone and Android, including test versions, and to the website latteartist.coffeeatpetros.com. Both are created by Petros Bantolas (hereby referred to as the "Service Provider"). The Application is provided "AS IS".
 
 **What information does the Application obtain and how is it used?**
 
@@ -52,7 +52,15 @@ The usage data described above is shared with TelemetryDeck, a privacy-focused a
 
 **What are my opt-out rights?**
 
-You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network. This does not delete usage data that was already sent, and TelemetryDeck does not delete it at the request of an app user.
+You can stop all collection of information by the Application easily by uninstalling it. You may use the standard uninstall processes as may be available as part of your mobile device or via the mobile application marketplace or network. Uninstalling does not delete usage data that was already sent. That data is not stored with your name or email address. TelemetryDeck says that it cannot delete the data of a single app user on request. For any privacy request, including one about data already sent, you can email petros@bantolas.dev.
+
+**What does the website collect?**
+
+The sign-up form collects your email address and whether you asked to hear about the Android app. The address is used to send you latte art guides and news about LatteArtist, including the Android app if you asked for that. The list is kept with EmailOctopus, an email service. You can leave the list with the unsubscribe link in the emails.
+
+The form uses reCAPTCHA, a spam check by Google. It loads when you open a page with the form, and it stores small items in your browser. Google says that it also sets a cookie, called _GRECAPTCHA, when the check runs.
+
+The website counts visits with Umami, which runs on the Service Provider's own server. It records the pages you view, the page you came from, your browser, device type, screen size, language and approximate location, and some actions, such as opening a store link. Umami does not use cookies. Umami says that it uses your IP address to count visitors and to work out the approximate location, but does not store the address in the statistics.
 
 **Children**
 
@@ -68,7 +76,7 @@ The Service Provider takes reasonable steps to safeguard the limited usage data 
 
 This Privacy Policy may be updated from time to time for any reason. The Service Provider will notify you of any changes to their Privacy Policy by updating this page with the new Privacy Policy. You are advised to consult this Privacy Policy regularly for any changes, as continued use is deemed approval of all changes.
 
-This privacy policy is effective as of 23 December 2026.
+This privacy policy is effective as of 24 December 2026.
 
 **Your Consent**
 
