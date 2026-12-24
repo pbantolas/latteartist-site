@@ -74,44 +74,6 @@ html[data-theme="dark"] {
 
     /* Animation */
     --animate-fadeInUp: fadeInUp 0.6s ease-out forwards;
-
-    /* Shine Effect Variables */
-    --shine-duration: 3s;
-    --shine-highlight-color: white;
-    --shine-bg-size: 200px;
-    --shine-angle: -60deg;
-}
-
-@keyframes shine-effect-animation {
-    0% {
-        background-position: calc(0% - var(--shine-bg-size)) center;
-    }
-    100% {
-        background-position: calc(100% + var(--shine-bg-size)) center;
-    }
-}
-
-@layer utilities {
-    .animate-text-shine {
-        background-color: var(--color-accent);
-        color: transparent;
-        -webkit-background-clip: text;
-        background-clip: text;
-        background-image: linear-gradient(
-            var(--shine-angle),
-            transparent 0%,
-            transparent 40%,
-            var(--shine-highlight-color) 50%,
-            transparent 60%,
-            transparent 100%
-        );
-        background-size: var(--shine-bg-size) 100%;
-        background-repeat: no-repeat;
-        animation-name: shine-effect-animation;
-        animation-duration: var(--shine-duration);
-        animation-timing-function: linear;
-        animation-iteration-count: infinite;
-    }
 }
 
 @layer components {

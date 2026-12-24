@@ -1,0 +1,19 @@
+---
+import Layout from "../layouts/Layout.astro";
+import SignupForm from "../components/SignupForm.astro";
+---
+
+<Layout
+    title="Latte Art App for Android: LatteArtist Is in Testing"
+    description="Is there a latte art app for Android? LatteArtist for Android is in testing. It is not in Google Play yet. Leave your email to hear when it is ready."
+    canonical="/android/"
+    pageType="android"
+    topic="latte_art_practice"
+>
+    <section class="mx-auto w-full max-w-4xl">
+        <h1 class="text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-6xl">Is there a latte art app for Android?</h1>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-secondary sm:text-xl">LatteArtist for Android is in testing. It is not in Google Play yet.</p>
+        <p class="mt-4 max-w-2xl text-base leading-relaxed text-secondary">LatteArtist is a journal for real pours. It keeps a photo of each one with its milk, cup, pattern and notes, so you can compare how your latte art changes over time.</p>
+        <div class="mt-10"><SignupForm heading="Hear when the Android app is ready" androidChecked /></div>
+    </section>
+</Layout>

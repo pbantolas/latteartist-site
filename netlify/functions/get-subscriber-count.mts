@@ -33,50 +33,32 @@ export default async (req: Request, context: Context) => {
         });
 
         if (!response.ok) {
-            throw new Error(
-                `Error fetching list: ${response.status} ${response.statusText}`
-            );
+            console.error("EmailOctopus answered with status", response.status);
+            return countUnavailable();
         }
 
         const data = await response.json();
-        const subscriberCount: number =
-            (data as EmailOctopusListResponse)?.counts?.[0]?.subscribed ?? 0;
-
-        const boostedSubscriberCount = boostSubscribers(subscriberCount);
-        return new Response(
-            JSON.stringify({ subscriberCount: boostedSubscriberCount })
-        );
-    } catch (e) {
-        console.error("Error fetching subscriber count:", e);
-        let errorMessage = "An unknown error occurred";
-        if (e instanceof Error) {
-            errorMessage = e.message;
-        } else if (typeof e === "string") {
-            errorMessage = e;
+        const subscriberCount = (data as EmailOctopusListResponse)?.counts?.[0]
+            ?.subscribed;
+        if (typeof subscriberCount !== "number") {
+            console.error("No subscriber count in the EmailOctopus response");
+            return countUnavailable();
         }
-        return new Response(JSON.stringify({ error: errorMessage }), {
-            status: 500,
-        });
+
+        return new Response(JSON.stringify({ subscriberCount }));
+    } catch (e) {
+        // Not the message: for a malformed key it can contain the key.
+        console.error(
+            "EmailOctopus request failed:",
+            e instanceof Error ? e.name : "unknown error"
+        );
+        return countUnavailable();
     }
 };
 
-function boostSubscribers(subscriberCount: number) {
-    const today = new Date();
-    const lastPushDate = new Date("2025-05-19");
-    const daysSincePush = Math.floor(
-        (today.getTime() - lastPushDate.getTime()) / (1000 * 60 * 60 * 24)
+function countUnavailable() {
+    return new Response(
+        JSON.stringify({ error: "Subscriber count unavailable" }),
+        { status: 500 }
     );
-
-    const maxInflation = 15; // never inflate more than this
-    const earlyBoost = Math.max(0, 7 - daysSincePush); // higher early on
-    const dailyDrift = Math.floor(Math.random() * 2); // 0 or 1
-    const wave = Math.round(Math.sin(daysSincePush / 3) * 2); // slight natural variation
-
-    const inflation = Math.min(maxInflation, earlyBoost + dailyDrift + wave);
-    const inflatedCount = subscriberCount + inflation;
-
-    // Round up to nearest 5
-    const rounded = Math.ceil(inflatedCount / 5) * 5;
-
-    return rounded;
 }
