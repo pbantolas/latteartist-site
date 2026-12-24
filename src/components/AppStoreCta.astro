@@ -1,5 +1,6 @@
 ---
 import AppStoreLink from "./AppStoreLink.astro";
+import GooglePlayLink from "./GooglePlayLink.astro";
 
 interface Props {
     heading?: string;
@@ -15,6 +16,8 @@ const {
     ctaVariant = "app_store_cta",
 } = Astro.props;
 
+const buttonClass =
+    "inline-flex items-center justify-center rounded-full bg-accent px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent";
 ---
 
 <aside class="app-cta" aria-label="LatteArtist app">
@@ -27,15 +30,16 @@ const {
         class="h-16 w-16 rounded-2xl shadow-lg sm:h-20 sm:w-20"
     />
     <div class="min-w-0 flex-1">
-        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">LatteArtist for iPhone</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.18em] text-accent">LatteArtist for iPhone and Android</p>
         <h2 class="mt-1 text-xl font-semibold text-primary sm:text-2xl">{heading}</h2>
         <p class="mt-2 max-w-2xl text-secondary">{body}</p>
     </div>
-    <AppStoreLink
-        placement={placement}
-        ctaVariant={ctaVariant}
-        class="inline-flex shrink-0 items-center justify-center rounded-full bg-accent px-5 py-3 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-lg focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-accent"
-    >
-        View on the App Store
-    </AppStoreLink>
+    <div class="flex shrink-0 flex-col gap-3">
+        <AppStoreLink placement={placement} ctaVariant={ctaVariant} class={buttonClass}>
+            View on the App Store
+        </AppStoreLink>
+        <GooglePlayLink placement={placement} ctaVariant="google_play_cta" class={buttonClass}>
+            View on Google Play
+        </GooglePlayLink>
+    </div>
 </aside>
