@@ -1,19 +1,23 @@
 ---
 import Layout from "../layouts/Layout.astro";
-import SignupForm from "../components/SignupForm.astro";
+import GooglePlayLink from "../components/GooglePlayLink.astro";
+import { androidAppSchema } from "../lib/app-schema";
 ---
 
 <Layout
-    title="Latte Art App for Android: LatteArtist Is in Testing"
-    description="Is there a latte art app for Android? LatteArtist for Android is in testing. It is not in Google Play yet. Leave your email to hear when it is ready."
+    title="Latte Art App for Android: LatteArtist"
+    description="Is there a latte art app for Android? Yes. LatteArtist is a journal for real latte art pours, on Google Play for phones and tablets with Android 10 or later."
     canonical="/android/"
+    structuredData={androidAppSchema}
     pageType="android"
     topic="latte_art_practice"
 >
     <section class="mx-auto w-full max-w-4xl">
         <h1 class="text-4xl font-semibold leading-tight tracking-tight text-primary sm:text-6xl">Is there a latte art app for Android?</h1>
-        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-secondary sm:text-xl">LatteArtist for Android is in testing. It is not in Google Play yet.</p>
+        <p class="mt-6 max-w-2xl text-lg leading-relaxed text-secondary sm:text-xl">Yes. LatteArtist is on Google Play, for phones and tablets with Android 10 or later.</p>
         <p class="mt-4 max-w-2xl text-base leading-relaxed text-secondary">LatteArtist is a journal for real pours. It keeps a photo of each one with its milk, cup, pattern and notes, so you can compare how your latte art changes over time.</p>
-        <div class="mt-10"><SignupForm heading="Hear when the Android app is ready" androidChecked /></div>
+        <div class="mt-8">
+            <GooglePlayLink placement="android_page" ctaVariant="primary" class="inline-block rounded-full bg-accent px-6 py-3.5 font-semibold text-white transition hover:-translate-y-0.5 hover:shadow-xl">View on Google Play</GooglePlayLink>
+        </div>
     </section>
 </Layout>

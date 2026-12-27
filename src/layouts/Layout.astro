@@ -7,6 +7,7 @@ import "@fontsource-variable/outfit";
 import "../styles/global.css";
 import NavigationLinks from "../components/NavigationLinks.astro"; // Import the navigation component
 import AppStoreLink from "../components/AppStoreLink.astro";
+import GooglePlayLink from "../components/GooglePlayLink.astro";
 interface Props {
     title?: string;
     description?: string;
@@ -169,14 +170,21 @@ const footerGuides = (await getCollection("guides", ({ data }) => !data.draft))
                 <div class="mx-auto grid w-full max-w-6xl gap-10 sm:grid-cols-[1.2fr_1fr_1fr]">
                     <div>
                         <a href="/" class="font-semibold text-primary">LatteArtist</a>
-                        <p class="mt-2 max-w-xs">A simple latte art practice journal for iPhone.</p>
+                        <p class="mt-2 max-w-xs">A simple latte art practice journal for iPhone and Android.</p>
                         <AppStoreLink
                             placement="footer"
                             ctaVariant="text_link"
-                            class="mt-4 inline-block font-semibold text-accent"
+                            class="mt-4 block w-fit font-semibold text-accent"
                         >
                             View on the App Store →
                         </AppStoreLink>
+                        <GooglePlayLink
+                            placement="footer"
+                            ctaVariant="text_link"
+                            class="mt-2 block w-fit font-semibold text-accent"
+                        >
+                            View on Google Play →
+                        </GooglePlayLink>
                     </div>
                     <nav aria-label="Guides">
                         <p class="font-semibold text-primary">Learn</p>
@@ -192,6 +200,7 @@ const footerGuides = (await getCollection("guides", ({ data }) => !data.draft))
                     <nav aria-label="Site">
                         <p class="font-semibold text-primary">LatteArtist</p>
                         <div class="mt-3 flex flex-col gap-2">
+                            <a href="/android/" class="hover:text-accent">Android</a>
                             <a href="/support/" class="hover:text-accent">Support</a>
                             <a href="/privacy-policy/" class="hover:text-accent">Privacy</a>
                         </div>
@@ -207,31 +216,34 @@ const footerGuides = (await getCollection("guides", ({ data }) => !data.draft))
             if (!window.__latteArtistAnalyticsInitialized) {
                 window.__latteArtistAnalyticsInitialized = true;
 
+                const storeLinks =
+                    "a[data-app-store-link], a[data-google-play-link]";
+                const storeOf = (link) =>
+                    link.matches("[data-google-play-link]")
+                        ? "google_play"
+                        : "app_store";
+
                 document.addEventListener("click", (event) => {
                     if (!(event.target instanceof Element)) return;
 
-                    const link = event.target.closest(
-                        "a[data-app-store-link]"
-                    );
+                    const link = event.target.closest(storeLinks);
                     if (!link) return;
 
-                    window.umami?.track("app_store_click", {
+                    window.umami?.track(`${storeOf(link)}_click`, {
                         placement: link.dataset.umamiPlacement,
                         page_type: document.body.dataset.pageType ?? "site",
                         topic: document.body.dataset.topic ?? "general",
                         cta_variant: link.dataset.umamiCtaVariant,
-                        destination: "app_store",
+                        destination: storeOf(link),
                     });
                 });
 
-                let cleanupAppStoreCtaSeen = () => {};
+                let cleanupStoreCtaSeen = () => {};
 
-                const setupAppStoreCtaSeen = () => {
-                    cleanupAppStoreCtaSeen();
+                const setupStoreCtaSeen = () => {
+                    cleanupStoreCtaSeen();
 
-                    const links = document.querySelectorAll(
-                        "a[data-app-store-link]"
-                    );
+                    const links = document.querySelectorAll(storeLinks);
                     if (
                         !links.length ||
                         typeof IntersectionObserver === "undefined"
@@ -255,14 +267,14 @@ const footerGuides = (await getCollection("guides", ({ data }) => !data.draft))
 
                                 seenLinks.add(link);
                                 observer.unobserve(link);
-                                window.umami?.track("app_store_cta_seen", {
+                                window.umami?.track(`${storeOf(link)}_cta_seen`, {
                                     placement: link.dataset.umamiPlacement,
                                     page_type:
                                         document.body.dataset.pageType ?? "site",
                                     topic:
                                         document.body.dataset.topic ?? "general",
                                     cta_variant: link.dataset.umamiCtaVariant,
-                                    destination: "app_store",
+                                    destination: storeOf(link),
                                 });
                             });
                         },
@@ -270,7 +282,7 @@ const footerGuides = (await getCollection("guides", ({ data }) => !data.draft))
                     );
 
                     links.forEach((link) => observer.observe(link));
-                    cleanupAppStoreCtaSeen = () => observer.disconnect();
+                    cleanupStoreCtaSeen = () => observer.disconnect();
                 };
 
                 let cleanupGuideEngagement = () => {};
@@ -327,10 +339,10 @@ const footerGuides = (await getCollection("guides", ({ data }) => !data.draft))
                 };
 
                 document.addEventListener("astro:before-swap", () => {
-                    cleanupAppStoreCtaSeen();
+                    cleanupStoreCtaSeen();
                 });
                 document.addEventListener("astro:page-load", () => {
-                    setupAppStoreCtaSeen();
+                    setupStoreCtaSeen();
                     setupGuideEngagement();
                 });
             }
