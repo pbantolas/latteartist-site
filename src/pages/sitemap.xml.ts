@@ -7,6 +7,7 @@ export const GET: APIRoute = async ({ site }) => {
     const staticPaths = [
         "/",
         "/learn/",
+        "/android/",
         "/releases/",
         "/support/",
         "/privacy-policy/",

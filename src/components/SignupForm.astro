@@ -1,6 +1,17 @@
 ---
 // src/components/SignupForm.astro
 import SubscriberCount from "./SubscriberCount.astro";
+
+interface Props {
+    heading?: string;
+    /** Ticks the Android checkbox when the page opens. */
+    androidChecked?: boolean;
+}
+
+const {
+    heading = "Keep up with new LatteArtist features and practical latte art guides",
+    androidChecked = false,
+} = Astro.props;
 ---
 
 <div
@@ -10,7 +21,7 @@ import SubscriberCount from "./SubscriberCount.astro";
     <h2
         class="text-lg md:text-xl md:text-2xl font-extrabold text-primary md:text-center mb-4 mt-0"
     >
-        Keep up with new LatteArtist features and practical latte art guides
+        {heading}
     </h2>
     <SubscriberCount />
     <!-- Placeholder for EmailOctopus form -->
@@ -33,6 +44,7 @@ import SubscriberCount from "./SubscriberCount.astro";
             <input
                 type="checkbox"
                 id="android-checkbox"
+                checked={androidChecked}
                 class="form-checkbox h-4 w-4 text-accent bg-card border-gray-200 dark:border-gray-700 rounded mr-2 focus:ring-accent dark:focus:ring-offset-gray-800"
             />
             Android user? Let me know when it's ready!
